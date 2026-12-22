@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رِيّ — تتبّع شرب الماء على جهازك</title>
+<meta name="description" content="سجّل أكواب الماء اللي بتشربها كل يوم، وشوف هدفك وسلسلة أيامك وآخر ٧ أيام. بلا حساب، بلا إعلانات، بلا تذكيرات، ويعمل بدون إنترنت.">
+<meta name="theme-color" content="#173d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.svg" alt="" width="36" height="36">
+  <div><h1>رِيّ</h1><p class="tag">تتبّع شرب الماء اليومي</p></div>
+</header>
+<main>
+  <p class="note" role="note"><b>إنت اللي بتسجّل بنفسك.</b> رِيّ مش بيشرب عنك، ومش بيبعت تذكيرات ولا بيطلب أي صلاحية — الأرقام على جهازك بس.</p>
+
+  <section class="card today">
+    <div class="ring">
+      <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+        <circle class="track" cx="80" cy="80" r="68"></circle>
+        <circle class="fill" id="ringFill" cx="80" cy="80" r="68"></circle>
+      </svg>
+      <div class="ring-mid">
+        <b id="todayNum">٠</b>
+        <span id="todayGoal">من ٨ أكواب</span>
+      </div>
+    </div>
+    <p class="today-ml" id="todayMl"></p>
+    <div class="btns">
+      <button id="drink" class="primary" type="button">اشرب كوب</button>
+      <button id="undo" class="ghost" type="button">رجّع كوب</button>
+    </div>
+    <p class="hint" id="lastHint"></p>
+  </section>
+
+  <section class="card">
+    <h2>آخر ٧ أيام</h2>
+    <div class="week" id="week"></div>
+    <p class="streak" id="streak"></p>
+  </section>
+
+  <section class="card">
+    <h2>الإعدادات</h2>
+    <div class="setting">
+      <span class="k">هدف اليوم</span>
+      <div class="stepper">
+        <button type="button" data-goal="-1" aria-label="قلّل الهدف">−</button>
+        <span id="goalVal">٨ أكواب</span>
+        <button type="button" data-goal="1" aria-label="زوّد الهدف">+</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span class="k">حجم الكوب</span>
+      <div class="cups" id="cups">
+        <button type="button" data-cup="200">٢٠٠ مل</button>
+        <button type="button" data-cup="250">٢٥٠ مل</button>
+        <button type="button" data-cup="300">٣٠٠ مل</button>
+      </div>
+    </div>
+    <p class="hint">لو غيّرت حجم الكوب، الأكواب المسجّلة قبل كده بتفضل زي ما هي — التغيير بيسري على اللي جاي.</p>
+    <div class="actions">
+      <button id="export" class="ghost" type="button">صدّر CSV</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>السجل</h2>
+    <ul class="list" id="days"></ul>
+  </section>
+</main>
+<footer>
+  <a href="privacy.html">الخصوصية</a> · <a href="licenses.html">الرخص</a> · رِيّ — كل حاجة على جهازك، مفيش سيرفر.
+</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
