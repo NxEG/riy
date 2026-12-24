@@ -162,3 +162,93 @@ footer a{color:var(--link)}
   }
   body{background:#fff;color:var(--ink)}
 }
+/* ============================================================
+   riy — وضع داكن
+   يُلصق في آخر style.css كما هو. مش محتاج تعديل أي سطر قديم.
+   ملاحظة: فيه هنا كمان اللونين المعتمدين للهوية والتباين
+   (--brand و --brand2) عشان الملف يبقى مكتفي بنفسه.
+   اللي مش في CSS وبرضه لازم يتغيّر: fill المربع في icon.svg
+   و meta[name=theme-color] في index.html — الاتنين لـ #0e3f5a.
+   ============================================================ */
+
+/* ١) توكنات الوضع الفاتح */
+:root{
+  --brand:#0e3f5a;              /* الهوية المعتمدة (كانت #173d5c) */
+  --brand2:#03779f;             /* إصلاح التباين المعتمد (كان #2f8fb8) */
+  --surface:#f7fbfd;
+  --on-brand:#eaf4f4;
+  --on-brand2:#fff;
+  --brand-ink:var(--brand);
+  --link:var(--brand2);
+  --danger:#8c2f2f;
+  --ok:#1d6b4f;
+  --info-bg:#e8f4fb;
+  --info-line:#c4e0ef;
+  --info-ink:#12384f;
+  --info-ink-strong:#0d2a3c;
+  --track:#e2edf3;
+  --bar:#eef4f8;
+  --bar-fill:#9ecfe3;
+}
+
+/* ٢) استبدال الهارد كود بتوكنات */
+h2{color:var(--brand-ink)}
+.top{color:var(--on-brand)}
+.primary{color:var(--on-brand2)}
+.ghost,.stepper button,.cups button{background:var(--card);color:var(--brand-ink)}
+.cups button.on{background:var(--brand);color:var(--on-brand2);border-color:var(--brand)}
+.err{color:var(--danger)}
+.note{background:var(--info-bg);border-color:var(--info-line);color:var(--info-ink)}
+.note b{color:var(--info-ink-strong)}
+.ring .track{stroke:var(--track)}
+.ring-mid b{color:var(--brand-ink)}
+.ring-mid b.done{color:var(--ok)}
+.day .bar{background:var(--bar)}
+.day .bar-fill{background:var(--bar-fill)}
+.day.met .bar-fill{background:var(--brand2)}
+.day.today .dow{color:var(--brand-ink)}
+.list li{background:var(--surface)}
+footer a{color:var(--link)}
+
+/* ٣) الوضع الداكن — اختيار يدوي */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+  --ink:#f6f1e9; --muted:#bdb3a6;
+  --brand-ink:#b4d6ef; --link:#80c0eb; --danger:#f0907f; --ok:#7ad3a6;
+  --info-bg:#14242f; --info-line:#24455c; --info-ink:#baddf5; --info-ink-strong:#d0ecff;
+  --track:#262119; --bar:#262119; --bar-fill:#4281aa;
+}
+:root[data-theme="dark"] .top{border-bottom:1px solid var(--line)}
+
+/* ٤) الوضع الداكن — تابع للنظام، إلا لو المستخدم اختار فاتح بإيده */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+    --ink:#f6f1e9; --muted:#bdb3a6;
+    --brand-ink:#b4d6ef; --link:#80c0eb; --danger:#f0907f; --ok:#7ad3a6;
+    --info-bg:#14242f; --info-line:#24455c; --info-ink:#baddf5; --info-ink-strong:#d0ecff;
+    --track:#262119; --bar:#262119; --bar-fill:#4281aa;
+  }
+  :root:not([data-theme="light"]) .top{border-bottom:1px solid var(--line)}
+}
+
+/* ٥) الطباعة — إلزامي.
+   من غير البلوك ده: في الوضع الداكن الورقة بتطبع بنص فاتح على أبيض،
+   وصندوق الملاحظة وصفوف السجل بيطبعوا بخلفيات غامقة.
+   المحدّدات دي لازم تفضل آخر حاجة في الملف. */
+@media print{
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  :root:not([data-theme="light"]){
+    color-scheme:light;
+    --bg:#fff; --card:#fff; --surface:#fff; --line:#d7e3ea;
+    --ink:#0d2231; --muted:#4c6272; --on-brand:#0d2231;
+    --brand-ink:#0e3f5a; --link:#03779f; --danger:#8c2f2f; --ok:#1d6b4f;
+    --info-bg:#fff; --info-line:#c4e0ef; --info-ink:#12384f; --info-ink-strong:#0d2a3c;
+    --track:#e2edf3; --bar:#eef4f8; --bar-fill:#9ecfe3;
+  }
+  body{background:#fff;color:var(--ink)}
+}
